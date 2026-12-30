@@ -1125,6 +1125,140 @@ a {
   z-index: 3;
 }
 
+/* Confession & Proposal Finale */
+.section-confession {
+  position: relative;
+  background: radial-gradient(ellipse 75% 65% at 50% 100%, rgba(243, 154, 62, 0.14) 0%, rgba(16, 21, 40, 0) 68%),
+    linear-gradient(to bottom, #13182e 0%, var(--bg) 100%);
+  color: var(--ink);
+  border-top: 1px solid var(--line);
+  padding: clamp(5.5rem, 10vw, 8.5rem) 0;
+  overflow: hidden;
+}
+
+.confession-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 68ch;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.confession-inner h2 {
+  margin: 0 0 1.4rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-heading);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--cream-glow);
+}
+
+.confession-text {
+  margin: 0 0 1rem;
+  font-size: var(--text-body);
+  line-height: 1.7;
+  color: rgba(245, 242, 236, 0.9);
+  max-width: 60ch;
+}
+
+.confession-question {
+  margin: 1.5rem 0 2rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.confession-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+}
+
+.btn-confess-yes,
+.btn-confess-talk {
+  appearance: none;
+  border-radius: 999px;
+  padding: 0.95rem 2rem;
+  font-size: var(--text-body);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 180ms var(--ease-out), background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+}
+
+.btn-confess-yes {
+  border: 0;
+  background-color: var(--accent);
+  color: #161b2a;
+  box-shadow: 0 12px 30px rgba(243, 154, 62, 0.28);
+}
+
+.btn-confess-yes:hover,
+.btn-confess-yes:focus-visible {
+  background-color: var(--accent-bright);
+  transform: translateY(-2px);
+}
+
+.btn-confess-talk {
+  border: 1px solid rgba(245, 242, 236, 0.28);
+  background-color: rgba(245, 242, 236, 0.05);
+  color: var(--ink);
+}
+
+.btn-confess-talk:hover,
+.btn-confess-talk:focus-visible {
+  border-color: rgba(245, 242, 236, 0.55);
+  background-color: rgba(245, 242, 236, 0.11);
+  transform: translateY(-2px);
+}
+
+.btn-confess-yes.is-chosen,
+.btn-confess-talk.is-chosen {
+  box-shadow: 0 0 0 2px var(--cream-glow);
+}
+
+.confession-reply {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  max-width: 54ch;
+}
+
+.confession-reply[hidden] {
+  display: none;
+}
+
+.confession-reply-title {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-body);
+  color: var(--accent-bright);
+}
+
+.confession-reply-body {
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.confession-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
 /* Footer */
 .site-footer {
   background-color: var(--bg);

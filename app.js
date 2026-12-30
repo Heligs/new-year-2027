@@ -740,4 +740,53 @@
         : `Огонёк зажёгся уже ${sparkCount} ${pluralRaz(sparkCount)}. Пусть всё сбудется.`;
     launchBurst(sparkleCanvas, 78, 0.72, 0.62, ["#f39a3e", "#ffcf70", "#d46f18", "#1f2e4b"]);
   });
+
+  /* 10. Confession & Proposal Buttons */
+  const confessYes = document.getElementById("confessYes");
+  const confessTalk = document.getElementById("confessTalk");
+  const confessionReply = document.getElementById("confessionReply");
+  const confessionReplyTitle = document.getElementById("confessionReplyTitle");
+  const confessionReplyBody = document.getElementById("confessionReplyBody");
+  const confessionCanvas = document.getElementById("confessionCanvas");
+
+  function playWarmChord() {
+    if (!ambientOn || !audioCtx || !masterGain) return;
+    const notes = [523.25, 659.25, 783.99, 1046.5];
+    const now = audioCtx.currentTime;
+    notes.forEach((freq, idx) => {
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+      g.gain.setValueAtTime(0.0001, now + idx * 0.12);
+      g.gain.linearRampToValueAtTime(0.055, now + idx * 0.12 + 0.06);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.12 + 2.4);
+      osc.connect(g);
+      g.connect(masterGain);
+      osc.start(now + idx * 0.12);
+      osc.stop(now + idx * 0.12 + 2.5);
+    });
+  }
+
+  if (confessYes && confessTalk) {
+    confessYes.addEventListener("click", () => {
+      confessYes.classList.add("is-chosen");
+      confessTalk.classList.remove("is-chosen");
+      confessionReplyTitle.textContent = "Тогда с первым днём нашего «мы», любимка";
+      confessionReplyBody.textContent =
+        "Напиши мне в телеграм одно слово «да» или просто отправь сердечко, я очень жду. Первая прогулка, горячий кофе и мандарины в 2027 году за мной.";
+      confessionReply.hidden = false;
+      launchBurst(confessionCanvas, 120, 0.5, 0.52, ["#f39a3e", "#ffcf70", "#f5f2ec", "#ebd399", "#8c9de6"]);
+      playWarmChord();
+    });
+
+    confessTalk.addEventListener("click", () => {
+      confessTalk.classList.add("is-chosen");
+      confessYes.classList.remove("is-chosen");
+      confessionReplyTitle.textContent = "Конечно, киса";
+      confessionReplyBody.textContent =
+        "Для меня важнее всего, чтобы тебе было спокойно и комфортно. Никуда не тороплюсь: напиши, когда захочешь, просто спокойно поговорим и погуляем.";
+      confessionReply.hidden = false;
+    });
+  }
 })();

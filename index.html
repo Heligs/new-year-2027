@@ -181,6 +181,26 @@
       </div>
       <canvas id="sparkleCanvas" class="sparkle-canvas" aria-hidden="true"></canvas>
     </section>
+
+    <section class="section section-confession" id="confession" aria-label="Признание и главный вопрос">
+      <div class="container confession-inner">
+        <h2>И ещё кое-что важное</h2>
+        <p class="confession-text">Сашуля, я долго думал, как сказать это красиво, и понял, что главное сказать честно. За этот месяц ты стала для меня самым близким и родным человеком. Мне хорошо с тобой в любой день: когда мы смеёмся над пельменями и рисом без помидора, когда поддерживаем друг друга после тяжёлых дней, когда делимся тем, о чём я раньше никому не рассказывал, и даже когда между нами экраны. Я правда очень сильно тебя люблю.</p>
+        <p class="confession-text">Не хочу оставлять это только в старом году. Поэтому спрошу прямо здесь, на пороге 2027-го:</p>
+        <p class="confession-question">Будешь моей девушкой?</p>
+
+        <div class="confession-actions" id="confessionActions">
+          <button type="button" class="btn-confess-yes" id="confessYes">Да, буду</button>
+          <button type="button" class="btn-confess-talk" id="confessTalk">Давай поговорим вживую</button>
+        </div>
+
+        <div class="confession-reply" id="confessionReply" role="status" aria-live="polite" hidden>
+          <p class="confession-reply-title" id="confessionReplyTitle"></p>
+          <p class="confession-reply-body" id="confessionReplyBody"></p>
+        </div>
+      </div>
+      <canvas id="confessionCanvas" class="confession-canvas" aria-hidden="true"></canvas>
+    </section>
   </main>
 
   <footer class="site-footer">
