@@ -1165,7 +1165,7 @@ a {
 }
 
 .confession-question {
-  margin: 1.5rem 0 2rem;
+  margin: 1.5rem 0 0;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: clamp(1.75rem, 3.6vw, 2.75rem);
@@ -1173,72 +1173,6 @@ a {
   letter-spacing: -0.03em;
   color: var(--ink);
   text-wrap: balance;
-}
-
-.confession-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.9rem;
-}
-
-.btn-confess-yes {
-  appearance: none;
-  border: 0;
-  border-radius: 999px;
-  padding: 0.95rem 2.2rem;
-  font-size: var(--text-body);
-  font-weight: 600;
-  cursor: pointer;
-  background-color: var(--accent);
-  color: #161b2a;
-  box-shadow: 0 12px 30px rgba(243, 154, 62, 0.28);
-  transition: transform 180ms var(--ease-out), background-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
-}
-
-.btn-confess-yes:hover,
-.btn-confess-yes:focus-visible {
-  background-color: var(--accent-bright);
-  transform: translateY(-2px);
-}
-
-.btn-confess-yes.is-chosen {
-  box-shadow: 0 0 0 2px var(--cream-glow);
-}
-
-.confession-reply {
-  margin-top: 2rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--line);
-  max-width: 54ch;
-}
-
-.confession-reply[hidden] {
-  display: none;
-}
-
-.confession-reply-title {
-  margin: 0 0 0.55rem;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: var(--text-body);
-  color: var(--accent-bright);
-}
-
-.confession-reply-body {
-  margin: 0;
-  font-size: var(--text-body);
-  line-height: 1.65;
-  color: var(--ink);
-}
-
-.confession-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 3;
 }
 
 /* Footer */
