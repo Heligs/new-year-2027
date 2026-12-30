@@ -1182,22 +1182,18 @@ a {
   gap: 0.9rem;
 }
 
-.btn-confess-yes,
-.btn-confess-talk {
+.btn-confess-yes {
   appearance: none;
+  border: 0;
   border-radius: 999px;
-  padding: 0.95rem 2rem;
+  padding: 0.95rem 2.2rem;
   font-size: var(--text-body);
   font-weight: 600;
   cursor: pointer;
-  transition: transform 180ms var(--ease-out), background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
-}
-
-.btn-confess-yes {
-  border: 0;
   background-color: var(--accent);
   color: #161b2a;
   box-shadow: 0 12px 30px rgba(243, 154, 62, 0.28);
+  transition: transform 180ms var(--ease-out), background-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
 }
 
 .btn-confess-yes:hover,
@@ -1206,21 +1202,7 @@ a {
   transform: translateY(-2px);
 }
 
-.btn-confess-talk {
-  border: 1px solid rgba(245, 242, 236, 0.28);
-  background-color: rgba(245, 242, 236, 0.05);
-  color: var(--ink);
-}
-
-.btn-confess-talk:hover,
-.btn-confess-talk:focus-visible {
-  border-color: rgba(245, 242, 236, 0.55);
-  background-color: rgba(245, 242, 236, 0.11);
-  transform: translateY(-2px);
-}
-
-.btn-confess-yes.is-chosen,
-.btn-confess-talk.is-chosen {
+.btn-confess-yes.is-chosen {
   box-shadow: 0 0 0 2px var(--cream-glow);
 }
 
