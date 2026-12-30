@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Новогодний сайт для Сашули к 2027 году, собранный из нашей переписки с 27 ноября по 30 декабря 2026.">
+  <meta name="theme-color" content="#101528">
+  <title>С Новым годом, Сашуля</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="film-grain" aria-hidden="true"></div>
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Наверх, к началу">Сашуле</a>
+      <nav class="nav-links" aria-label="Разделы сайта">
+        <a href="#story">История</a>
+        <a href="#stats">В цифрах</a>
+        <a href="#dictionary">Словарик</a>
+        <a href="#quotes">Строки</a>
+        <a href="#letter">Письмо</a>
+        <button type="button" class="ambient-btn" id="ambientBtn" aria-pressed="false" title="Включить или выключить мягкий эмбиент закулисья">Звук: выкл</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="Поздравление с Новым годом">
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/hero-dream-ny.jpg" alt="" class="hero-bg" id="heroBg">
+        <div class="hero-scrim"></div>
+        <canvas id="snowCanvas" class="snow-canvas"></canvas>
+      </div>
+      <div class="hero-content" id="heroContent">
+        <h1 class="hero-title">С Новым годом, Сашуля</h1>
+        <p class="hero-subtitle">Тридцать четыре дня, 20 974 сообщения и уютное закулисье нашего декабря на пороге 2027 года.</p>
+        <a href="#story" class="btn-primary hero-cta">Войти в 2027</a>
+      </div>
+    </section>
+
+    <section class="section section-story" id="story">
+      <div class="container">
+        <div class="section-head">
+          <h2>Тридцать четыре дня подряд</h2>
+          <p class="section-intro">С первого стикера 27 ноября до разговора про рис с огурцом 30 декабря, ни одного пропущенного дня. Нажми на любой снимок, чтобы рассмотреть его поближе.</p>
+        </div>
+        <div class="timeline" id="timeline"></div>
+      </div>
+    </section>
+
+    <section class="section section-stats" id="stats">
+      <div class="container">
+        <div class="section-head">
+          <h2>Наш месяц в цифрах</h2>
+          <p class="section-intro">С 27 ноября по 30 декабря мы не пропустили ни одного дня и написали целый роман длиной больше девяноста тысяч слов.</p>
+        </div>
+
+        <div class="chart-stage">
+          <div class="chart-toolbar">
+            <div class="segmented" role="tablist" aria-label="Режим графика">
+              <button type="button" class="segmented-item is-active" role="tab" aria-selected="true" data-chart-mode="days">По дням</button>
+              <button type="button" class="segmented-item" role="tab" aria-selected="false" data-chart-mode="hours">По часам</button>
+            </div>
+            <label class="split-toggle" id="splitToggleWrap">
+              <input type="checkbox" id="splitToggle" checked>
+              <span class="split-track" aria-hidden="true"></span>
+              <span class="split-label">Разделить по авторам</span>
+            </label>
+          </div>
+
+          <div class="chart-legend" id="chartLegend" aria-hidden="true">
+            <span class="legend-item"><span class="legend-swatch swatch-sasha"></span>Саша</span>
+            <span class="legend-item"><span class="legend-swatch swatch-kirill"></span>Кирилл</span>
+          </div>
+
+          <div class="chart-frame">
+            <svg id="activityChart" class="activity-chart" role="img" aria-label="График активности переписки"></svg>
+            <div class="chart-tooltip" id="chartTooltip" hidden></div>
+          </div>
+
+          <p class="chart-caption" id="chartCaption">Рекорд переписки: 28 декабря, 1 337 сообщений за один день.</p>
+        </div>
+
+        <dl class="ledger" id="statsLedger"></dl>
+      </div>
+    </section>
+
+    <section class="section section-dict" id="dictionary">
+      <div class="container">
+        <div class="section-head">
+          <h2>Безлактозный словарик</h2>
+          <p class="section-intro">Восемь выражений и историй, которые за этот месяц понятны только нам двоим.</p>
+        </div>
+
+        <div class="dict-layout">
+          <div class="dict-list" role="tablist" aria-orientation="vertical" aria-label="Термины словарика" id="dictList"></div>
+          <div class="dict-panel" role="tabpanel" id="dictPanel" aria-live="polite">
+            <h3 class="dict-term" id="dictTerm"></h3>
+            <p class="dict-desc" id="dictDesc"></p>
+            <p class="dict-meta" id="dictMeta"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dream-portal" id="portal" aria-label="Переход в 2027 год">
+      <div class="portal-media" aria-hidden="true">
+        <img src="assets/dream-door-2027.jpg" alt="" class="portal-bg" id="portalBg">
+        <div class="portal-scrim"></div>
+      </div>
+      <div class="container portal-inner">
+        <h2>Дверь в уровень 2027</h2>
+        <p class="portal-quote">«Вот 1 минуту назад я тебе про бэкрумс говорил, а сейчас говорю, насколько сильно я тебя люблю.»</p>
+        <p class="portal-meta">26 декабря 2026, 15:34. Иногда самые странные коридоры приводят к самым тёплым людям.</p>
+      </div>
+    </section>
+
+    <section class="section section-quotes" id="quotes">
+      <div class="container">
+        <div class="section-head">
+          <h2>Тёплые строки декабря</h2>
+          <p class="section-intro">Настоящие фрагменты из нашей переписки с тем же временем, в которое они были написаны.</p>
+        </div>
+
+        <div class="underline-tabs" role="tablist" aria-label="Подборка диалогов" id="quoteTabs">
+          <button type="button" class="underline-tab is-active" role="tab" aria-selected="true" data-mood="warm">Тёплые</button>
+          <button type="button" class="underline-tab" role="tab" aria-selected="false" data-mood="funny">Смешные</button>
+          <button type="button" class="underline-tab" role="tab" aria-selected="false" data-mood="support">Поддержка</button>
+        </div>
+
+        <div class="quotes-grid" id="quotesGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section-mandarin" id="mandarin">
+      <div class="container">
+        <div class="section-head">
+          <h2>Обещание про мандарин</h2>
+          <p class="section-intro">9 декабря я пообещал собрать твоё имя из мандариновых долек. Нажимай на каждую дольку, чтобы открыть шесть пожеланий на 2027 год.</p>
+        </div>
+
+        <div class="mandarin-stage">
+          <div class="mandarin-left">
+            <div class="name-slots" id="nameSlots" aria-label="Собранное имя из долек"></div>
+            <div class="slices-grid" id="slicesGrid" aria-label="Дольки мандарина"></div>
+            <p class="mandarin-status" id="mandarinStatus">Открыто 0 из 6 долек</p>
+          </div>
+
+          <div class="mandarin-right" id="wishPanel" aria-live="polite">
+            <h3 class="wish-title" id="wishTitle">Выбери первую дольку</h3>
+            <p class="wish-text" id="wishText">В каждой дольке спрятано одно маленькое пожелание на следующий год. Откроешь все шесть, и имя сложится полностью.</p>
+            <ol class="wish-list" id="wishList"></ol>
+          </div>
+          <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-letter" id="letter">
+      <div class="container">
+        <div class="letter-layout">
+          <div class="letter-art">
+            <img src="assets/cat-radiator.jpg" alt="Уютная иллюстрация кота, спящего на батарее у зимнего питерского окна" loading="lazy">
+          </div>
+
+          <article class="letter-sheet">
+            <h2>Письмо на новый год</h2>
+            <p>Сашуля, если честно, я до сих пор сам удивляюсь, как всего за тридцать четыре дня человек может стать настолько родным. С 27 ноября мы не пропустили ни одного дня: почти двадцать одна тысяча сообщений, почти пять часов голосовых, ночные катки в Roblox, два тёплых сна, 14 взаимных подарков и чувство, что тебе можно рассказать вообще всё.</p>
+            <p>Спасибо тебе за твою искренность, за чувство юмора, за то, что не даёшь киснуть, и за самую надёжную безлактозную миндальную связь. Ты намного умнее, смелее и круче, чем иногда сама о себе думаешь. Пусть в 2027 году экзамены по информатике и географии пройдут легко, в Питере наконец выпадет нормальный снег, а рядом всегда будет спокойно и тепло.</p>
+            <p>А ещё я очень жду дня, когда мы наконец погуляем вживую, возьмём горячий кофе и поедим вкусных мандаринов не через экраны. Как ты сама написала в подарке 29 декабря, всё будет замечательно. С наступающим Новым годом, моя любимка.</p>
+            <p class="letter-sign">Всегда рядом, твой Киря</p>
+            <div class="letter-action">
+              <button type="button" class="btn-letter" id="sparkleBtn">Зажечь бенгальский огонёк</button>
+              <span class="sparkle-note" id="sparkleNote" aria-live="polite"></span>
+            </div>
+          </article>
+        </div>
+      </div>
+      <canvas id="sparkleCanvas" class="sparkle-canvas" aria-hidden="true"></canvas>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Сделано специально для Сашули. Декабрь 2026 и весь 2027 год.</p>
+      <p class="footer-right">От Кири</p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption" hidden>
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Закрыть фото">Закрыть</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="">
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
